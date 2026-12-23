@@ -51,7 +51,7 @@ input{font-size:1.1rem;margin-bottom:8px;border-radius:40px}
 <button id="go">Open my love note 💖</button>
 <button id="copy">Copy note</button>
 <h2>Love Generator Machine 💘</h2>
-<h2>How many “I love you” do you want?</h2>
+<h2>How many “Meng Huy love Nysa” do you want?</h2>
 <input id="n" type="number" min="1" max="10000" inputmode="numeric" aria-label="Amount" placeholder="Type a number">
 <button id="send">Send me love 💖</button>
 <p id="msg" aria-live="polite"></p>
@@ -79,9 +79,9 @@ if(!opened){$("copy").textContent="Open a note first";return}
 };
 function make(){
 const n=Number($("n").value),out=$("out");
-if(!Number.isInteger(n)||n<1||n>10000){$("msg").textContent="Pick a whole number from 1 to 10,000, my love.";out.hidden=true;if($("pic"))$("pic").hidden=true;return}
+if(!Number.isInteger(n)||n<1||n>10000){$("msg").textContent="Please insert amount of love O want bby from 1 to 10,000, my love.";out.hidden=true;if($("pic"))$("pic").hidden=true;return}
 const f=document.createDocumentFragment();
-for(let i=0;i<n;i++){const s=document.createElement("span");s.textContent="I love you ❤️";f.append(s," ")}
+for(let i=0;i<n;i++){const s=document.createElement("span");s.textContent="I love you Nysa❤️";f.append(s," ")}
 out.replaceChildren(f);out.hidden=false;if($("pic"))$("pic").hidden=false;for(let k=0;k<20;k++)setTimeout(heart,k*80);
 $("msg").textContent="Here are "+n.toLocaleString("en")+", My LOve.";
 }
