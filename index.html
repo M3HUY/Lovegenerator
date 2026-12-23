@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Love generator</title>
+<meta name="claude:search" content="A romantic love page. Press a button to open a sweet note, or enter a number to get I love you that many times. Dreamy rose night sky with floating hearts.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Gaegu:wght@400;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7c9d4;--paper:#fffdf8;--ink:#4a1630;--btn:#b81d52;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2b0d1d;--paper:#44192f;--ink:#ffe6ee;--btn:#ff8fb1;--on:#2b0d1d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2b0d1d;--paper:#44192f;--ink:#ffe6ee;--btn:#ff8fb1;--on:#2b0d1d}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;display:flex;justify-content:center;padding:32px 20px}
+main{width:100%;max-width:420px;text-align:center}
+h1{font:700 2.6rem Gaegu,cursive;margin:0 0 20px}
+input{width:100%;box-sizing:border-box;font:inherit;padding:14px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);text-align:center}
+.note{background:var(--paper);min-height:200px;margin:24px 0;padding:28px;display:flex;align-items:center;justify-content:center;font:400 1.7rem/1.35 Gaegu,cursive;transform:rotate(-1.5deg);box-shadow:6px 8px 0 #4a163033;overflow-wrap:anywhere}
+.open{animation:u .45s ease-out}
+@keyframes u{from{transform:scaleY(.05) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.open{animation:none}}
+button{font:700 1rem Nunito,sans-serif;padding:14px 22px;margin:4px;border-radius:40px;border:2px solid var(--btn);background:var(--btn);color:var(--on);cursor:pointer}
+#copy{background:none;color:var(--ink)}
+html{background:var(--bg)}
+body{min-height:100vh;box-sizing:border-box;align-items:center;background:radial-gradient(circle at 50% 15%,#ffffff55,transparent 60%),var(--bg)}
+main{position:relative;z-index:1}
+h1{font:700 3rem/1.15 'Dancing Script',cursive}
+.note{border-radius:6px;border:2px solid var(--btn);outline:8px solid var(--paper);box-shadow:0 18px 40px #b81d5255;position:relative;font-weight:700}
+.note::before{content:'💌';position:absolute;top:-28px;left:calc(50% - 22px);font-size:44px;line-height:1}
+#go{box-shadow:0 8px 22px #b81d5266;font-size:1.15rem}
+.heart{position:fixed;bottom:-40px;pointer-events:none;animation:f 6s linear forwards}
+@keyframes f{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.heart{display:none}}
+body{background:linear-gradient(165deg,#2a0a2e,#7a1747 55%,#e8718f);background-attachment:fixed;color:#fff0f4}
+html{background:#2a0a2e}
+h1,h2,.sign{font-family:'Dancing Script',cursive;text-shadow:0 0 18px #ff8fb1}
+h2{font-size:2rem;margin:48px 0 12px}
+.sign{font-size:2rem}
+.note,#out,input{background:#fff7f4;color:#4a1630}
+.note{outline-color:#fff7f4;box-shadow:0 0 45px #ff8fb199}
+button,#go{background:#e0306a;border-color:#ffd1dd;color:#fff}
+#copy{background:none;color:#fff0f4}
+input{font-size:1.1rem;margin-bottom:8px;border-radius:40px}
+#out{margin-top:16px;padding:20px;border-radius:12px;font:700 1.6rem/1.6 'Dancing Script',cursive}
+#out span{display:inline-block;margin:0 10px}
+</style>
+</head>
+<body>
+<main>
+<h1>For my favorite person 💕</h1>
+<div class="note" id="note" aria-live="polite">There’s a little note waiting for you.</div>
+<button id="go">Open my love note 💖</button>
+<button id="copy">Copy note</button>
+<h2>Love Generator Machine 💘</h2>
+<h2>How many “I love you” do you want?</h2>
+<input id="n" type="number" min="1" max="10000" inputmode="numeric" aria-label="Amount" placeholder="Type a number">
+<button id="send">Send me love 💖</button>
+<p id="msg" aria-live="polite"></p>
+<img id="pic" hidden src="her.jpg" alt="My love" onerror="this.remove()" style="width:200px;height:200px;object-fit:cover;border-radius:50%;border:6px solid #fff7f4;box-shadow:0 0 45px #ff8fb1">
+<div id="out" hidden></div>
+<p class="sign">Forever yours 🌹</p>
+</main>
+<script>
+const NAME="My love"; // change this to her name
+const notes=["{n}, you are my favorite part of every day.","If I could choose again, {n}, I’d still choose you.","{n}, your smile fixes my worst days.","I like you more than sleep, {n}. That’s serious.","{n}, home feels like wherever you are.","Thank you for being you, {n}.","{n}, I’m still not over how lucky I am.","You + me + good food = my perfect plan, {n}.","{n}, even my code works better when I think of you. Almost.","I miss you already, {n}."];
+const $=id=>document.getElementById(id);
+let last=-1,opened=false;
+function heart(){const h=document.createElement("span");h.className="heart";h.setAttribute("aria-hidden","true");h.textContent=["💗","💖","🌸","💕"][Math.floor(Math.random()*4)];h.style.left=Math.random()*92+"vw";h.style.fontSize=16+Math.random()*22+"px";document.body.append(h);setTimeout(()=>h.remove(),6000)}
+setInterval(heart,700);
+$("go").onclick=()=>{
+let i;do{i=Math.floor(Math.random()*notes.length)}while(i===last);last=i;
+const el=$("note");el.textContent=notes[i].replace("{n}",()=>NAME);
+el.classList.remove("open");void el.offsetWidth;el.classList.add("open");
+opened=true;for(let k=0;k<12;k++)setTimeout(heart,k*80);$("go").textContent="Open another note";$("copy").textContent="Copy note";
+};
+$("copy").onclick=()=>{
+if(!opened){$("copy").textContent="Open a note first";return}
+(navigator.clipboard?navigator.clipboard.writeText($("note").textContent):Promise.reject())
+.then(()=>$("copy").textContent="Copied",()=>$("copy").textContent="Press and hold the note to copy");
+};
+function make(){
+const n=Number($("n").value),out=$("out");
+if(!Number.isInteger(n)||n<1||n>10000){$("msg").textContent="Pick a whole number from 1 to 10,000, my love.";out.hidden=true;if($("pic"))$("pic").hidden=true;return}
+const f=document.createDocumentFragment();
+for(let i=0;i<n;i++){const s=document.createElement("span");s.textContent="I love you ❤️";f.append(s," ")}
+out.replaceChildren(f);out.hidden=false;if($("pic"))$("pic").hidden=false;for(let k=0;k<20;k++)setTimeout(heart,k*80);
+$("msg").textContent="Here are "+n.toLocaleString("en")+", and I mean every one.";
+}
+$("send").onclick=make;
+$("n").onkeydown=e=>{if(e.key==="Enter")make()};
+</script>
+</body>
+</html>
